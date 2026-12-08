@@ -1,0 +1,43 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Painel de pedidos";
+}
+<section class="hero">
+ <div><p class="eyebrow">DELIVERY LIMPEZA · PAINEL DO LOJISTA</p><h1>Vendas em movimento</h1><p>Gerencie catálogo, clientes, ofertas, pedidos e rotas externas.</p></div>
+ <span class="live"><i></i> Protótipo local</span>
+</section>
+<section class="metrics">
+ <article><span>Produtos ativos</span><strong id="product-count">—</strong></article>
+ <article><span>Clientes cadastrados</span><strong id="customer-count">—</strong></article>
+ <article><span>Pedidos em aberto</span><strong id="waiting-count">—</strong></article>
+ <article><span>Rotas planejadas</span><strong id="route-count">—</strong></article>
+</section>
+<div class="columns">
+ <section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Produtos</h2></div><button class="button" id="show-product">+ Produto</button></div>
+  <form id="product-form" class="form-row" hidden><input name="name" placeholder="Produto" required/><input name="category" placeholder="Categoria"/><input name="price" type="number" min="0" step=".01" placeholder="Preço" required/><input name="stock" type="number" min="0" placeholder="Estoque" required/><button class="button">Salvar</button></form>
+  <div class="table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estoque</th></tr></thead><tbody id="products"></tbody></table></div>
+ </section>
+ <section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">OPORTUNIDADES</p><h2>Promoções</h2></div><button class="button" id="show-promotion">+ Promoção</button></div>
+  <form id="promotion-form" class="stack-form" hidden><input name="name" placeholder="Nome da promoção" required/><input name="discountPercent" type="number" min="1" max="100" placeholder="Desconto (%)" required/><label>Início <input name="startsAt" type="date" required/></label><label>Fim <input name="endsAt" type="date" required/></label><button class="button">Criar promoção</button></form>
+  <div id="promotions" class="simple-list"></div>
+ </section>
+ <section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">EQUIPE EXTERNA</p><h2>Rotas de venda</h2></div><button class="button" id="show-route">+ Rota</button></div>
+  <form id="route-form" class="stack-form" hidden><input name="name" placeholder="Nome da rota" required/><input name="sellerName" placeholder="Vendedor" required/><label>Data <input name="visitDate" type="date" required/></label><textarea name="stops" rows="3" placeholder="Uma parada por linha: Cliente | Endereço" required></textarea><button class="button">Salvar rota</button></form>
+  <div id="routes" class="simple-list"></div>
+ </section>
+ <section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Pedidos</h2></div></div><div id="orders" class="orders"></div>
+ </section>
+ <section class="panel wide">
+  <div class="panel-heading"><div><p class="eyebrow">RELACIONAMENTO</p><h2>Clientes</h2></div><button class="button" id="show-customer">+ Cliente</button></div>
+  <form id="customer-form" class="form-row" hidden><input name="name" placeholder="Nome" required/><input name="phone" placeholder="Telefone" required/><input name="address" placeholder="Endereço"/><input name="neighborhood" placeholder="Bairro"/><input name="city" placeholder="Cidade"/><input name="state" maxlength="2" placeholder="UF"/><button class="button">Salvar</button></form>
+  <div id="customers" class="customer-grid"></div>
+ </section>
+</div>
+<p class="footnote">Dados de demonstração em arquivo local. O app móvel ainda não sincroniza com este painel. Configure HTTPS e autenticação antes de usar com equipe ou clientes reais.</p>
+<div id="notice" role="status"></div>
+@section Scripts { <script src="~/js/site.js" asp-append-version="true"></script> }

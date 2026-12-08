@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DeliveryLimpeza.Core/DeliveryLimpeza.Core.csproj" />
+  <Project Path="DeliveryLimpeza.Mobile/DeliveryLimpeza.Mobile.csproj" />
+  <Project Path="DeliveryLimpeza.Tests/DeliveryLimpeza.Tests.csproj" />
+  <Project Path="DeliveryLimpeza.Web/DeliveryLimpeza.Web.csproj" />
+</Solution>

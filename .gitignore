@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+**/App_Data/*.json
+**/App_Data/*.tmp
+.env
+.env.*
+secrets.json
+*.keystore
+*.jks
